@@ -1,0 +1,11 @@
+{
+  "name": "Anotador de Precursores",
+  "short_name": "Precursores",
+  "description": "Registra horas de predicación, estudios y revisitas.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fffaf2",
+  "theme_color": "#5d2013"
+}

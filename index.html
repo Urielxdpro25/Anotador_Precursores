@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#183b3a">
+    <title>Anotador del precursor</title>
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
+    <link rel="stylesheet" href="style.css">
+    <script src="BaseDedatos.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-content">
+            <div class="brand-lockup">
+                <img class="brand-logo" src="logo.svg" alt="" width="76" height="76">
+                <div>
+                    <p class="eyebrow">REGISTRO PERSONAL</p>
+                    <h1>Anotador del precursor</h1>
+                    <p>Organiza tu actividad, revisitas y cursos en un solo lugar.</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <section class="summary-section" aria-labelledby="summary-title">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">RESUMEN</p>
+                    <h2 id="summary-title">Tu actividad</h2>
+                </div>
+                <button class="button button-primary" id="exportar" type="button">Enviar informe</button>
+            </div>
+            <div class="summary-grid" aria-live="polite">
+                <article class="summary-card">
+                    <span class="summary-label">Horas</span>
+                    <strong id="horas-totales">0</strong>
+                </article>
+                <article class="summary-card">
+                    <span class="summary-label">Revisitas</span>
+                    <strong id="revisitas-totales">0</strong>
+                </article>
+                <article class="summary-card">
+                    <span class="summary-label">Cursos</span>
+                    <strong id="cursos-totales">0</strong>
+                </article>
+            </div>
+            <p id="mensaje" class="status-message" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="forms-grid" aria-label="Registrar actividad">
+            <form id="form-actividad" class="panel">
+                <div class="panel-heading">
+                    <span class="panel-icon" aria-hidden="true">01</span>
+                    <div>
+                        <h2>Actividad</h2>
+                        <p>Registra tus horas de actividad.</p>
+                    </div>
+                </div>
+                <label for="fecha">Fecha</label>
+                <input id="fecha" type="date" name="fecha" required>
+                <label for="horas">Horas</label>
+                <input id="horas" type="number" name="horas" min="0.01" step="0.01" placeholder="Ej. 2" required>
+                <label for="descripcion">Descripción</label>
+                <input id="descripcion" type="text" name="descripcion" placeholder="Predicación, carrito, etc." required>
+                <button class="button button-secondary" type="submit">Guardar actividad</button>
+            </form>
+
+            <form id="form-revisita" class="panel">
+                <div class="panel-heading">
+                    <span class="panel-icon" aria-hidden="true">02</span>
+                    <div>
+                        <h2>Revisita</h2>
+                        <p>Guarda los datos de una persona interesada.</p>
+                    </div>
+                </div>
+                <label for="nombre-revisita">Nombre</label>
+                <input id="nombre-revisita" type="text" name="nombre" required>
+                <label for="direccion-revisita">Dirección</label>
+                <input id="direccion-revisita" type="text" name="direccion" required>
+                <label for="tema-revisita">Tema hablado</label>
+                <input id="tema-revisita" type="text" name="tema" required>
+                <button class="button button-secondary" type="submit">Guardar revisita</button>
+            </form>
+
+            <form id="form-curso" class="panel">
+                <div class="panel-heading">
+                    <span class="panel-icon" aria-hidden="true">03</span>
+                    <div>
+                        <h2>Curso bíblico</h2>
+                        <p>Registra un curso y su próxima reunión.</p>
+                    </div>
+                </div>
+                <label for="nombre-curso">Nombre</label>
+                <input id="nombre-curso" type="text" name="nombre" required>
+                <label for="direccion-curso">Dirección</label>
+                <input id="direccion-curso" type="text" name="direccion" required>
+                <label for="tema-curso">Tema estudiado</label>
+                <input id="tema-curso" type="text" name="tema" required>
+                <label for="proxima-reunion">Próxima reunión</label>
+                <input id="proxima-reunion" type="date" name="proxima_reunion" required>
+                <button class="button button-secondary" type="submit">Guardar curso</button>
+            </form>
+        </section>
+
+        <section class="records panel" aria-labelledby="records-title">
+            <div class="section-heading records-heading">
+                <div>
+                    <p class="eyebrow">DETALLE</p>
+                    <h2 id="records-title">Registros guardados</h2>
+                </div>
+            </div>
+            <div class="table-section">
+                <h3>Actividad</h3>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>Fecha</th><th>Horas</th><th>Descripción</th><th><span class="visually-hidden">Acciones</span></th></tr>
+                        </thead>
+                        <tbody id="lista-actividad"></tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="table-section">
+                <h3>Revisitas</h3>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>Nombre</th><th>Dirección</th><th>Tema hablado</th><th><span class="visually-hidden">Acciones</span></th></tr>
+                        </thead>
+                        <tbody id="lista-revisitas"></tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="table-section">
+                <h3>Cursos bíblicos</h3>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>Nombre</th><th>Dirección</th><th>Tema estudiado</th><th>Próxima reunión</th><th><span class="visually-hidden">Acciones</span></th></tr>
+                        </thead>
+                        <tbody id="lista-cursos"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
