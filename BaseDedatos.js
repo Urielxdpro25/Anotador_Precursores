@@ -119,17 +119,58 @@ function formValues(form) {
     return Object.fromEntries(new FormData(form).entries());
 }
 
+let hora = 0;
+let minuto = 0;
+
+function dosDigitos(valor) {
+    return String(valor).padStart(2, "0");
+}
+
+function actualizarTiempo() {
+    document.getElementById("horaAnterior").textContent = dosDigitos((hora + 23) % 24);
+    document.getElementById("horaActual").textContent = dosDigitos(hora);
+    document.getElementById("horaSiguiente").textContent = dosDigitos((hora + 1) % 24);
+
+    document.getElementById("minutoAnterior").textContent = dosDigitos((minuto + 55) % 60);
+    document.getElementById("minutoActual").textContent = dosDigitos(minuto);
+    document.getElementById("minutoSiguiente").textContent = dosDigitos((minuto + 5) % 60);
+
+    const horasDecimales = hora + minuto / 60;
+    document.getElementById("horas").value = horasDecimales.toFixed(4);
+    document.getElementById("duracion-seleccionada").textContent =
+        `Duración: ${hora} h ${dosDigitos(minuto)} min`;
+}
+
+function cambiarHora(valor) {
+    hora = (hora + valor + 24) % 24;
+    actualizarTiempo();
+}
+
+function cambiarMinuto(valor) {
+    minuto = (minuto + valor * 5 + 60) % 60;
+    actualizarTiempo();
+}
+
 document.getElementById("form-actividad").addEventListener("submit", event => {
     event.preventDefault();
     const values = formValues(event.currentTarget);
+    const hours = Number(values.horas);
+    if (!Number.isFinite(hours) || hours <= 0) {
+        showMessage("Selecciona al menos 5 minutos de actividad.", true);
+        return;
+    }
+
     records.activities.push({
         date: values.fecha,
-        hours: Number(values.horas),
+        hours,
         description: values.descripcion.trim()
     });
     saveRecords();
     render();
     event.currentTarget.reset();
+    hora = 0;
+    minuto = 0;
+    actualizarTiempo();
     showMessage("Actividad guardada.", false);
 });
 
@@ -213,3 +254,4 @@ document.getElementById("exportar").addEventListener("click", async () => {
 
 loadRecords();
 render();
+actualizarTiempo();

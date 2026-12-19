@@ -60,8 +60,32 @@
                 </div>
                 <label for="fecha">Fecha</label>
                 <input id="fecha" type="date" name="fecha" required>
-                <label for="horas">Horas</label>
-                <input id="horas" type="number" name="horas" min="0.01" step="0.01" placeholder="Ej. 2" required>
+                <span class="time-label">Horas</span>
+                <div class="selector-tiempo" role="group" aria-label="Duración de la actividad">
+                    <div class="columna">
+                        <button class="btn-control" type="button" onclick="cambiarHora(-1)" aria-label="Restar una hora">−</button>
+                        <div class="valores" aria-label="Horas">
+                            <span id="horaAnterior">23</span>
+                            <span id="horaActual" class="seleccionado" aria-live="polite">0</span>
+                            <span id="horaSiguiente">1</span>
+                        </div>
+                        <button class="btn-control" type="button" onclick="cambiarHora(1)" aria-label="Agregar una hora">+</button>
+                    </div>
+
+                    <span class="separador-tiempo" aria-hidden="true">:</span>
+
+                    <div class="columna">
+                        <button class="btn-control" type="button" onclick="cambiarMinuto(-1)" aria-label="Restar cinco minutos">−</button>
+                        <div class="valores" aria-label="Minutos">
+                            <span id="minutoAnterior">55</span>
+                            <span id="minutoActual" class="seleccionado" aria-live="polite">00</span>
+                            <span id="minutoSiguiente">05</span>
+                        </div>
+                        <button class="btn-control" type="button" onclick="cambiarMinuto(1)" aria-label="Agregar cinco minutos">+</button>
+                    </div>
+                </div>
+                <input id="horas" type="hidden" name="horas" value="0">
+                <span id="duracion-seleccionada" class="duracion-seleccionada">Duración: 0 h 00 min</span>
                 <label for="descripcion">Descripción</label>
                 <input id="descripcion" type="text" name="descripcion" placeholder="Predicación, carrito, etc." required>
                 <button class="button button-secondary" type="submit">Guardar actividad</button>
